@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BW-AFIB-PRISM or its verification artifacts, please cite this work."
+title: "BW-AFIB-PRISM: Beat-Synchronous Electrophysiology, Multi-Scale SE-ResNet1D, Nested Prior-Adjusted Decoding, and Mondrian Conformal Stroke Triage on Official PhysioNet / CinC Challenge 2017"
+type: software
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd, Birmingham, United Kingdom"
+repository-code: "https://github.com/c1theo/BW-AFIB-PRISM"
+url: "https://bespokeworks.ai"
+date-released: "2026-12-26"
+license: MIT
+keywords:
+  - PhysioNet 2017
+  - Atrial Fibrillation
+  - single-lead ECG
+  - SE-ResNet1D
+  - Poincare plot
+  - Mondrian conformal prediction
+  - wearable cardiology AI

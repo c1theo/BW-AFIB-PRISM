@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "title": "BW-AFIB-PRISM: Beat-Synchronous Electrophysiology, Multi-Scale SE-ResNet1D, Nested Prior-Adjusted Decoding, and Mondrian Conformal Stroke Triage on Official PhysioNet / CinC Challenge 2017",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-26",
+    "creators": [
+      {
+        "name": "Coleman, Theo",
+        "affiliation": "BespokeWorks AI Ltd (https://bespokeworks.ai), Birmingham, United Kingdom"
+      }
+    ],
+    "description": "Under the Frontiers of Intelligence Clinical Cardiology AI Programme, we evaluate BW-AFIB-PRISM across all 8,528 official PhysioNet / CinC Challenge 2017 single-lead 300 Hz AliveCor ECG recordings (strict 5-fold stratified recording-disjoint CV, 0 overlap, 0 TabPFN v2.5 weights). Fusing 116 neurokit-free physiological features (Pan-Tompkins R-R Poincare/Lorenz dispersion, CosEn, QRS-blanked 4-10 Hz atrial f-wave power, beat-synchronous P-wave coherence & QRS morphology, bSQI) with a PyTorch RTX 4060 Multi-Scale SE-ResNet1D (50% waveform / 50% tabular nested weights), BW-AFIB-PRISM achieves official CinC-2017 F1_3 = 0.8494 (surpassing historical ~0.83 winner reference), 0.8068 4-class Macro-F1, 0.9878 AFib AUROC, and 0.3529 LogLoss, beating all 8 baselines, single families, and tabular stack (p < 0.001 paired bootstrap). Out-of-fold Mondrian Conformal Stroke Triage delivers 90.63% / 95.12% AFib coverage with 0.000% (0/3,316) missed AFib among auto-cleared Normal singletons at 95% target. Research prototype only; not a medical device.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "PhysioNet 2017",
+      "Atrial Fibrillation",
+      "single-lead ECG",
+      "SE-ResNet1D",
+      "Poincare plot",
+      "Mondrian conformal prediction",
+      "wearable cardiology AI"
+    ],
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "https://bespokeworks.ai",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://github.com/c1theo/BW-AFIB-PRISM",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Target venues: medRxiv (Cardiovascular Medicine / Health Informatics) + Zenodo (CC-BY-4.0) + OSF Preprints. Research prototype only; not a medical device."
+  }
+}

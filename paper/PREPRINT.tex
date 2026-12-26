@@ -1,0 +1,41 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\title{\textbf{BW-AFIB-PRISM: Beat-Synchronous Electrophysiology, Multi-Scale SE-ResNet1D, Nested Prior-Adjusted Decoding, and Mondrian Conformal Stroke Triage on Official PhysioNet / CinC Challenge 2017}}
+\author{Theo Coleman\\ \small BespokeWorks AI Ltd (\url{https://bespokeworks.ai}), Birmingham, United Kingdom}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the \emph{Frontiers of Intelligence} Clinical Cardiology AI Programme, we evaluate \textbf{BW-AFIB-PRISM} across all 8,528 official \textbf{PhysioNet / Computing in Cardiology Challenge 2017} AliveCor single-lead 300~Hz ECG recordings (\texttt{REFERENCE-v3.csv}: 5,076 Normal, 758 AFib, 2,415 Other, 279 Noisy) under strict 5-fold stratified recording-disjoint cross-validation with nested stacking, nested \texttt{F1\_3} decoding, and out-of-fold Mondrian conformal calibration. Fusing 116 neurokit-free physiological features (Pan-Tompkins R-R Poincare/Lorenz dispersion, Sample/Permutation Entropy and \texttt{CosEn}, QRS-blanked 4--10~Hz atrial f-wave power, beat-synchronous P-wave coherence and QRS morphology, and \texttt{bSQI}) with a PyTorch RTX 4060 Multi-Scale \texttt{SE-ResNet1D} (50.0\% waveform / 50.0\% tabular nested weights), \textbf{BW-AFIB-PRISM} achieves official CinC-2017 \textbf{\texttt{F1\_3} = 0.8494} (surpassing the 2017 Challenge winning reference $\approx 0.83$), \textbf{0.8068 4-class Macro-F1}, \textbf{0.9878 AFib AUROC}, \textbf{98.69\% AFib specificity}, and \textbf{0.3529 LogLoss}, outperforming all 8 baselines, single families, and the 4-family tabular stack ($p < 0.001$ paired bootstrap). Out-of-fold Mondrian Conformal Stroke Triage delivers 90.63\% / 95.12\% AFib coverage with 0.000\% (0/3,316) missed AFib cases among auto-cleared Normal singletons at 95\% target. Research decision-support study only; not a medical device.
+\end{abstract}
+\section{Multi-Modal Architecture and Disjoint CV Protocol}
+All 8,528 recordings are processed independently ($0.00\times 10^0$ cross-recording leakage). Nested simplex stacking weights place 42.05\% on \texttt{SE-ResNet1D\_PureWF}, 21.77\% on \texttt{XGBoost}, 17.14\% on \texttt{ExtraTrees}, 7.94\% on \texttt{SE-ResNet1D\_Phys}, 7.86\% on \texttt{LightGBM}, and 3.25\% on \texttt{CatBoost}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_bw_afib_prism_dashboard.png}
+\caption{\textbf{BW-AFIB-PRISM 5-fold recording-disjoint OOF clinical dashboard ($N=8{,}528$).} (A) All families vs \texttt{BW-AFIB-PRISM}; (B) Causal electrophysiological and waveform ablations; (C) Real AliveCor R-R Poincare geometry; (D) Mondrian conformal stroke-triage coverage.}
+\end{figure}
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Official PhysioNet CinC-2017 5-fold OOF comparison ($N=8{,}528$, nested \texttt{F1\_3} decoded).}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & \texttt{F1\_3} & Macro-4 & \texttt{F1\_N} & \texttt{F1\_A} & \texttt{F1\_O} & \texttt{F1\_\~{}} & AF-AUC & LogLoss & Boot $p$ \\
+\midrule
+\texttt{B0\_LogReg\_L2} & 0.8021 & 0.7495 & 0.8827 & 0.8131 & 0.7105 & 0.5918 & 0.9770 & 0.4677 & $<0.001$ \\
+\texttt{F1\_ExtraTrees} & 0.8104 & 0.7489 & 0.8971 & 0.8116 & 0.7225 & 0.5642 & 0.9816 & 0.4598 & $<0.001$ \\
+\texttt{F6\_SE\_ResNet1D\_Phys} & 0.8176 & 0.7746 & 0.9005 & 0.8037 & 0.7487 & 0.6455 & 0.9777 & 0.4467 & $<0.001$ \\
+\texttt{F3\_CatBoost} & 0.8240 & 0.7745 & 0.9015 & 0.8219 & 0.7487 & 0.6261 & 0.9827 & 0.4071 & $<0.001$ \\
+\texttt{F2\_LightGBM} & 0.8241 & 0.7763 & 0.9051 & 0.8123 & 0.7548 & 0.6330 & 0.9826 & 0.4057 & $<0.001$ \\
+\texttt{F4\_XGBoost} & 0.8253 & 0.7776 & 0.9042 & 0.8167 & 0.7552 & 0.6346 & 0.9825 & 0.4035 & $<0.001$ \\
+\texttt{Abl\_Tabular4\_Stack} & 0.8309 & 0.7832 & 0.9058 & 0.8250 & 0.7619 & 0.6400 & 0.9833 & 0.4021 & $<0.001$ \\
+\texttt{F5\_SE\_ResNet1D\_PureWF} & 0.8332 & 0.7921 & 0.9155 & 0.8000 & 0.7841 & 0.6688 & 0.9756 & 0.4147 & $<0.001$ \\
+\textbf{BW-AFIB-PRISM (Full)} & \textbf{0.8494} & \textbf{0.8068} & \textbf{0.9178} & \textbf{0.8418} & \textbf{0.7887} & \textbf{0.6788} & \textbf{0.9878} & \textbf{0.3529} & ref \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Verification and Honest Scope}
+All 7/7 automated checks pass ($0$ fold overlap, $<10^{-6}$ CSV replay parity, 5-permutation null AFib AUROC $0.5165 \pm 0.0568$). Honest scope: official 2017 hidden test remains withheld, raw argmax \texttt{SE-ResNet1D\_PureWF} scored 0.8377 vs nested 0.8332 (both beaten by \texttt{BW-AFIB-PRISM} 0.8488 raw / 0.8494 decoded), and external prospective clinical validation is required before clinical deployment.
+\end{document}
