@@ -669,7 +669,7 @@
   },
   "artifacts": {
     "oof_predictions_csv": {
-      "path": "C:\\Users\\theoj\\Desktop\\GiroDev\\competitions-cleanroom\\physionet-afib-prism\\results\\oof_predictions_cinc2017.csv",
+      "path": "results/oof_predictions_cinc2017.csv",
       "bytes": 6415817,
       "sha256": "dcada683af4d237fdeb9fcd62d2d897470d26c7c4b509f78884f76564b9d1647"
     }
